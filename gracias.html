@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gracias - Casa Memoria Suba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Casa Memoria Suba</h1>
+    <nav class="nav">
+      <a href="index.html#inicio"><i class="fa-solid fa-house"></i>Inicio</a>
+      <a href="index.html#quienes"><i class="fa-solid fa-circle-info"></i>Información</a>
+      <a href="index.html#galeria"><i class="fa-solid fa-images"></i>Galería</a>
+      <a href="Formulario.html"><i class="fa-solid fa-file-lines"></i>Formulario</a>
+      <a href="index.html#contacto"><i class="fa-solid fa-location-dot"></i>Ubicación y Contacto</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Abrir menú">
+      <span class="hamburger"></span>
+    </button>
+  </header>
+  
+  <main>
+    <section id="confirmacion" class="fade-in visible" style="text-align: center; padding-top: 150px; min-height: calc(100vh - 300px); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+      <div style="font-size: 5rem; color: #32005a; margin-bottom: 20px;">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 style="font-size: 2.5rem; color: #32005a; margin-bottom: 15px;">¡Gracias por tu reporte!</h2>
+      <p style="font-size: 1.2rem; max-width: 500px; margin-bottom: 30px; color: #555;">Tu información ha sido enviada de forma segura. Nos pondremos en contacto contigo si es necesario.</p>
+      <a href="index.html" class="btn">Volver al inicio</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-columna">
+        <h3>Sobre Nosotros</h3>
+        <p>Casa Memoria es un espacio comunitario dedicado a la construcción de paz a través del arte, la memoria histórica y la educación popular.</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/casamemoriasuba9s/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/colectivocasamemoriasuba/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@CasaMemoriaSuba" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://x.com/CasaMemoriaSuba" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.tiktok.com/@casamemoriasuba1" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-columna">
+        <h3>Enlaces Rápidos</h3>
+        <ul>
+          <li><a href="index.html#inicio">Inicio</a></li>
+          <li><a href="index.html#quienes">Nuestra Historia</a></li>
+          <li><a href="index.html#que-hacemos">Actividades</a></li>
+          <li><a href="index.html#galeria">Contenido</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-columna">
+        <h3>Recursos</h3>
+        <ul>
+          <li><a href="#">Material educativo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Casa Memoria. Todos los derechos reservados. | Construyendo paz desde el territorio.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

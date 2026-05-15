@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario - Casa Memoria Suba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="formulario-body">
+  <header>
+    <h1>Casa Memoria Suba</h1>
+    <nav class="nav">
+      <a href="index.html#inicio"><i class="fa-solid fa-house"></i>Inicio</a>
+      <a href="index.html#quienes"><i class="fa-solid fa-circle-info"></i>Información</a>
+      <a href="index.html#galeria"><i class="fa-solid fa-images"></i>Galería</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScRVxaMzX_wy5GUnFWcJ4VM0E6YfMEhTI2pOMHVDYw9Sfn8YQ/viewform?pli=1"><i class="fa-solid fa-file-lines"></i>Formulario</a>
+      <a href="index.html#contacto"><i class="fa-solid fa-location-dot"></i>Ubicación y Contacto</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Abrir menú">
+      <span class="hamburger"></span>
+    </button>
+  </header>
+  
+  <main>
+    <section id="formulario-agresion" class="fade-in" style="padding-top: 120px;margin: 20px auto 0 auto; min-height: calc(100vh - 300px);">
+      <div style="text-align: center;">
+        <h2 style="text-align: center;">Formulario de Registro de Agresiones</h2>
+        <p style="margin: 0 auto 20px auto;">Este formulario es para registrar casos de agresión. Tu información será tratada con confidencialidad.</p>
+      </div>
+      
+      <form action="https://api.web3forms.com/submit" method="POST">
+        
+        <input type="hidden" name="access_key" value="ab090216-6126-4826-a11e-ff4179c63afc">
+        <input type="hidden" name="subject" value="Nuevo Registro de Agresión">
+        <input type="hidden" name="redirect" id="redirect_url" value="gracias.html">
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+        <script>document.getElementById('redirect_url').value = window.location.origin + window.location.pathname.replace('Formulario.html', 'gracias.html');</script>
+
+        <!--datos personales -->
+        
+        <h2> Datos personales de la victima</h2>
+
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="Nombre" required>
+
+        <label for="edad">Edad</label>
+        <input type="number" id="edad" name="Edad" min="1" max="120" required>
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="Email" required>
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="Telefono" required>
+
+        <label for="tipo_documento">Tipo de documento</label>
+            <select id="tipo_documento" name="Tipo_documento" required>
+            <option value="TI">TI (Tarjeta de identidad)</option>
+            <option value="CC">CC (Cedula de Ciudadania)</option>
+            <option value="CE">CE (Cedula de Extranjeria)</option>
+            <option value="PA">PA (Pasaporte)</option>
+            </select>
+
+        <label for="num_identificacion">Número de identificación</label>
+        <input type="text" id="num_identificacion" name="Numero_identificacion" required>
+      
+
+      <!-- datos sociales del agredido -->
+        <h2>Datos demográficos de la victima</h2>
+
+        <!-- Identidad de género -->
+        <label for="identidad">Identidad de género</label>
+        <select id="identidad" name="Identidad" onchange="mostrarCampoExtra(this, 'campoGenero', 'OtraIdentidad')">
+          <option></option>
+          <option>Hombre cisgénero</option>
+          <option>Mujer cisgénero</option>
+          <option>Hombre trans</option>
+          <option>Mujer trans</option>
+          <option>Persona no binaria</option>
+          <option>Otra</option>
+        </select>
+
+        <div id="campoGenero" style="display: none; margin-top: 10px;">
+          <label for="OtraIdentidad">Especifique su identidad de género:</label>
+          <input type="text" name="OtraIdentidad" id="OtraIdentidad" placeholder="Escriba aquí...">
+        </div>
+
+
+        <!-- Orientación sexual -->
+        <label for="orientacion">Orientación sexual</label>
+        <select id="orientacion" name="Orientacion" onchange="mostrarCampoExtra(this, 'campoOrientacion', 'OtraOrientacion')">
+          <option></option>
+          <option>Heterosexual</option>
+          <option>Homosexual</option>
+          <option>Bisexual</option>
+          <option>Asexual</option>
+          <option>Otra</option>
+        </select>
+
+        <div id="campoOrientacion" style="display: none; margin-top: 10px;">
+          <label for="OtraOrientacion">Especifique su orientación sexual:</label>
+          <input type="text" name="OtraOrientacion" id="OtraOrientacion" placeholder="Escriba aquí...">
+        </div>
+
+
+        <!-- Labor -->
+        <label for="labor">¿A qué labor se dedica?</label>
+        <select id="labor" name="Labor" onchange="mostrarCampoExtra(this, 'campoLabor', 'OtraLabor')">
+          <option></option>
+          <option>Empleado</option>
+          <option>Independiente / Trabajador(a) por cuenta propia</option>
+          <option>Desempleado(a)</option>
+          <option>Jubilado(a) / Pensionado(a)</option>
+          <option>Servicios sexuales</option>
+          <option>Reciclaje</option>
+          <option>Venta informal</option>
+          <option>Estudiante</option>
+          <option>Periodismo</option>
+          <option>Defensa DDHH</option>
+          <option>Otro</option>
+        </select>
+
+        <div id="campoLabor" style="display: none; margin-top: 10px;">
+          <label for="OtraLabor">Especifique su labor:</label>
+          <input type="text" name="OtraLabor" id="OtraLabor" placeholder="Escriba aquí...">
+        </div>
+
+
+        <!-- Comunidad -->
+        <label for="comunidad">¿Pertenece a una comunidad?</label>
+        <select id="comunidad" name="Comunidad" onchange="mostrarCampoExtra(this, 'campoComunidad', 'OtraComunidad')">
+          <option></option>
+          <option>Ninguna</option>
+          <option>Indígena</option>
+          <option>Afroamericana</option>
+          <option>Raizal</option>
+          <option>Palenquero</option>
+          <option>Rom (gitano)</option>
+          <option>Otro</option>
+        </select>
+
+        <div id="campoComunidad" style="display: none; margin-top: 10px;">
+          <label for="OtraComunidad">Especifique su comunidad:</label>
+          <input type="text" name="OtraComunidad" id="OtraComunidad" placeholder="Escriba aquí...">
+        </div>
+
+
+        <!-- Estrato social -->
+        <label for="estrato">Estrato social</label>
+        <select id="estrato" name="Estrato">
+          <option value=""></option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>No sabe / No responde</option>
+        </select>
+
+        <!-- Script general -->
+        <script>
+        function mostrarCampoExtra(select, idCampo, idInput) {
+          const campo = document.getElementById(idCampo);
+          const input = document.getElementById(idInput);
+          const valor = select.value.toLowerCase();
+
+          // Muestra el campo si se elige "otra", "otro" u "otrx"
+          if (valor === "otra" || valor === "otro") {
+            campo.style.display = "block";
+            input.required = true;
+          } else {
+            campo.style.display = "none";
+            input.required = false;
+            input.value = "";
+          }
+        }
+        </script>
+      
+
+      <!-- fecha y lugar-->
+        <h2>Fecha y localización del incidente</h2>
+
+        <label for="localidad">Localidad</label>
+        <input list="localidades" id="localidad" name="Localidad" placeholder="Escribe o selecciona una localidad">
+        <datalist id="localidades">
+          <option value="Usaquén">
+          <option value="Chapinero">
+          <option value="Santa Fe">
+          <option value="San Cristóbal">
+          <option value="Usme">
+          <option value="Tunjuelito">
+          <option value="Bosa">
+          <option value="Kennedy">
+          <option value="Fontibón">
+          <option value="Engativá">
+          <option value="Suba">
+          <option value="Barrios Unidos">
+          <option value="Teusaquillo">
+          <option value="Los Mártires">
+          <option value="Antonio Nariño">
+          <option value="Puente Aranda">
+          <option value="La Candelaria">
+          <option value="Rafael Uribe Uribe">
+          <option value="Ciudad Bolívar">
+          <option value="Sumapaz">
+        </datalist>
+
+        <label for="barrio">Barrio</label>
+        <input type="text" id="barrio" name="Barrio">
+
+        <label for="fecha">¿Cuándo ocurrió?</label>
+        <input type="date" id="fecha" name="Fecha">
+
+        <h2>¿Dónde ocurrieron los hechos?</h2>
+        <h2>(arrastre el pin azul de la ubicacion)</h2>
+        <div id="map" style="height: 400px; margin-bottom: 20px;"></div>
+        <input type="hidden" name="Latitud" id="latitud">
+        <input type="hidden" name="Longitud" id="longitud">
+        
+        <!-- Actor agresor -->
+        <h2>Actor agresor</h2>
+
+        <p>Selecciona el tipo de fuerza pública implicada:</p>
+        
+         <img src="imagenes/fuerza-publica.avif" alt="Iconos representando diferentes tipos de fuerza pública." class="quienes-imagen fade-in">
+      
+        <div class="actor-selector">
+          <label>
+            <input type="radio" name="Actor" value="Policía" class="hidden-radio">
+            <div class="actor-card">
+              <i class="fa-solid fa-user-secret"></i>
+              <span>a. Policía</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="Actor" value="Policía antimotines" class="hidden-radio">
+            <div class="actor-card">
+              <i class="fa-solid fa-user-ninja"></i>
+              <span>b. Policía Antimotines</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="Actor" value="Esmad" class="hidden-radio">
+            <div class="actor-card">
+              <i class="fa-solid fa-shield-virus"></i>
+              <span>c. Esmad</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="Actor" value="Inpec" class="hidden-radio">
+            <div class="actor-card">
+              <i class="fa-solid fa-lock"></i>
+              <span>d. Inpec</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="Actor" value="Militar" class="hidden-radio">
+            <div class="actor-card">
+              <i class="fa-solid fa-person-military-pointing"></i>
+              <span>e. Militar</span>
+            </div>
+          </label>
+          <label>
+            <input type="radio" name="Actor" value="Otro" class="hidden-radio">
+            <div class="actor-card">
+              <i class="fa-solid fa-question-circle"></i>
+              <span>Otro</span>
+            </div>
+          </label>
+        </div>
+
+        <label for="otro_actor">Si escogiste otro, ¿cuál?</label>
+        <input type="text" id="otro_actor" name="Otro_actor_especificacion" placeholder="Especifica otro tipo de actor...">
+
+        <label for="placa_agresor">Si registraste el número de placa, escríbelo aquí:</label>
+        <input type="text" id="placa_agresor" name="Numero_placa_agresor" placeholder="XXX-XXX">
+
+        <label for="nombre_agente">Si sabes su nombre, escríbelo aquí:</label>
+        <input type="text" id="nombre_agente" name="Nombre_agente" placeholder="Nombre del agente">
+
+        <h2>Maneras de identificar al agresor</h2>
+        <img src="imagenes/identificacion_policia.webp"  class="quienes-imagen fade-in">
+        <img src="imagenes/placa_esmad.webp"  class="quienes-imagen fade-in">
+        
+        <h2>Maneras de identificar el vehiculo</h2>
+        <img src="imagenes/placa_carro.webp"  class="quienes-imagen fade-in">
+        <img src="imagenes/placa_moto.webp"  class="quienes-imagen fade-in">
+
+<!-- HTML para subir archivos (imágenes y videos) -->
+<div id="cloudinary-container">
+  <h2>Evidencia Gráfica (Imágenes o Videos)</h2>
+  <p>Sube aquí las fotos o videos que sirvan como evidencia. Puedes seleccionar varios archivos.</p>
+  
+  <label for="file_input" class="btn" style="display: inline-block; margin-bottom: 15px;">Seleccionar Archivos</label>
+  <input type="file" id="file_input" multiple accept="image/*,video/*" style="display: none;">
+  
+  <div id="loading" style="display:none;">Cargando archivos...</div>
+  <div id="previews" style="margin-top: 15px; display: flex; flex-wrap: wrap; gap: 10px;"></div>
+</div>
+
+<script>
+  const preset_name = "casamemoria";
+  const cloud_name = "cloudcasamemoria";
+
+  const input = document.getElementById('file_input');
+  const loadingDiv = document.getElementById('loading');
+  const previewsContainer = document.getElementById('previews');
+  const form = document.querySelector('form');
+  const submitBtn = document.getElementById('submit-btn');
+
+  const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+  const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+  const MAX_VIDEO_DURATION = 120;
+
+  const getVideoDuration = (file) => {
+    return new Promise((resolve) => {
+      const video = document.createElement('video');
+      video.preload = 'metadata';
+      video.onloadedmetadata = () => {
+        URL.revokeObjectURL(video.src);
+        resolve(video.duration);
+      };
+      video.onerror = () => resolve(0);
+      video.src = URL.createObjectURL(file);
+    });
+  };
+
+  input.addEventListener('change', async (e) => {
+    const files = e.target.files;
+    if (!files.length) return;
+
+    loadingDiv.style.display = 'block';
+    loadingDiv.textContent = 'Subiendo archivos... Botón de enviar deshabilitado hasta que termine.';
+    if (submitBtn) submitBtn.disabled = true;
+
+    for (const file of files) {
+      if (file.type.startsWith('image/') && file.size > MAX_IMAGE_SIZE) {
+        alert(`La imagen "${file.name}" supera los 10MB y no se subirá.`);
+        continue;
+      }
+
+      if (file.type.startsWith('video/')) {
+        if (file.size > MAX_VIDEO_SIZE) {
+          alert(`El video "${file.name}" supera los 50MB y no se subirá.`);
+          continue;
+        }
+        const duration = await getVideoDuration(file);
+        if (duration > MAX_VIDEO_DURATION) {
+          alert(`El video "${file.name}" dura más de 2 minutos y no se subirá.`);
+          continue;
+        }
+      }
+
+      const data = new FormData();
+      data.append('file', file);
+      data.append('upload_preset', preset_name);
+
+      try {
+        const response = await fetch(`https://api.cloudinary.com/v1_1/${cloud_name}/auto/upload`, {
+          method: 'POST',
+          body: data
+        });
+
+        const uploadedFile = await response.json();
+        console.log('Archivo subido:', uploadedFile.secure_url);
+
+        let previewElement;
+        if (uploadedFile.resource_type === 'video') {
+          previewElement = document.createElement('video');
+          previewElement.src = uploadedFile.secure_url;
+          previewElement.controls = true;
+          previewElement.style.maxWidth = '200px';
+          previewElement.style.maxHeight = '200px';
+        } else {
+          previewElement = document.createElement('img');
+          previewElement.src = uploadedFile.secure_url;
+          previewElement.alt = 'Vista previa';
+          previewElement.style.maxWidth = '200px';
+          previewElement.style.maxHeight = '200px';
+        }
+        previewsContainer.appendChild(previewElement);
+        
+        const fileUrlInput = document.createElement('input');
+        fileUrlInput.type = 'hidden';
+        fileUrlInput.name = 'evidence_files[]'; 
+        fileUrlInput.value = uploadedFile.secure_url;
+        form.appendChild(fileUrlInput);
+
+      } catch (error) {
+        console.error('Error subiendo el archivo:', error);
+        alert(`Error subiendo el archivo ${file.name}. Intenta nuevamente.`);
+      }
+    }
+
+    loadingDiv.style.display = 'none';
+    loadingDiv.textContent = 'Cargando archivos...';
+    if (submitBtn) submitBtn.disabled = false;
+  });
+</script>
+
+
+      <!-- descripcion del problema -->
+        <h2>Cuéntanos lo sucedido</h2>
+        <label for="descripcion">Describe brevemente los hechos:</label>
+        <textarea id="descripcion" name="Descripcion" rows="6" placeholder="Describe brevemente los hechos..." required></textarea>
+
+        <div style="display: flex; align-items: center; gap: 10px; margin: 20px 0; text-align: left;">
+          <input type="checkbox" id="aceptar_datos" name="Aceptacion_Datos" value="Aceptado" required style="width: auto; flex-shrink: 0;">
+          <label for="aceptar_datos" style="font-weight: normal;">
+            Acepto el tratamiento de mis datos personales de acuerdo con la <a href="politica_datos.html" target="_blank" rel="noopener noreferrer" style="color: #32005a; text-decoration: underline;">política de tratamiento de datos</a>.
+          </label>
+        </div>
+     
+        
+        <button type="submit" id="submit-btn" class="btn">Enviar Registro</button>
+      </form>
+    </section>
+  </main>
+
+  
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-columna">
+        <h3>Sobre Nosotros</h3>
+        <p>Casa Memoria es un espacio comunitario dedicado a la construcción de paz a través del arte, la memoria histórica y la educación popular.</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/casamemoriasuba9s/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/colectivocasamemoriasuba/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@CasaMemoriaSuba" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://x.com/CasaMemoriaSuba" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.tiktok.com/@casamemoriasuba1" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-columna">
+        <h3>Enlaces Rápidos</h3>
+        <ul>
+          <li><a href="index.html#inicio">Inicio</a></li>
+          <li><a href="index.html#quienes">Nuestra Historia</a></li>
+          <li><a href="index.html#que-hacemos">Actividades</a></li>
+          <li><a href="index.html#galeria">Contenido</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-columna">
+        <h3>Recursos</h3>
+        <ul>
+          <li><a href="#">Material educativo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Casa Memoria. Todos los derechos reservados. | Construyendo paz desde el territorio.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    var bogotaCenter = [4.60971, -74.08175];
+
+    var map = L.map('map').setView(bogotaCenter, 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var marker = L.marker(bogotaCenter, {
+      draggable: true
+    }).addTo(map);
+
+    function updateCoords(lat, lng) {
+      document.getElementById('latitud').value = lat;
+      document.getElementById('longitud').value = lng;
+    }
+
+    marker.on('dragend', function() {
+      var pos = marker.getLatLng();
+      updateCoords(pos.lat, pos.lng);
+    });
+
+    map.on('click', function(e) {
+      marker.setLatLng(e.latlng);
+      updateCoords(e.latlng.lat, e.latlng.lng);
+    });
+
+    updateCoords(bogotaCenter[0], bogotaCenter[1]);
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        var userLat = position.coords.latitude;
+        var userLng = position.coords.longitude;
+        map.setView([userLat, userLng], 14);
+        marker.setLatLng([userLat, userLng]);
+        updateCoords(userLat, userLng);
+      }, function() {
+        // Geolocalización denegada o falló — se queda en Bogotá
+      }, { timeout: 5000 });
+    }
+  </script>
+
+</body>
+</html>

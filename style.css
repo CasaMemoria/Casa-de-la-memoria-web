@@ -1,0 +1,1789 @@
+/* --- Estilos específicos para la sección Misión --- */
+#mision .quienes-container {
+  align-items: stretch;
+}
+
+#mision .quienes-texto {
+  flex: 1; /* El texto tomará 1 parte del espacio */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centramos el contenido verticalmente */
+}
+
+.mision-img {
+  flex: 1;
+  height: 70vh;
+  max-height: 750px;
+  width: auto;
+  margin-right: 40px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 900px) {
+  .mision-img {
+    width: 100%;
+    height: 400px;
+    margin-right: 0;
+    margin-bottom: 30px;
+  }
+}
+/* --- Importación de Fuentes y Reseteo Básico --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f7f7f7;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* --- Encabezado y Navegación --- */
+header {
+  position: fixed;
+  top: 20px; /* Lo separamos del borde superior */
+  left: 50%; /* Lo centramos horizontalmente */
+  transform: translateX(-50%); /* Ajuste fino para el centrado */
+  width: 95%; /* Le damos un ancho menor al 100% */
+  max-width: 1200px; /* Un ancho máximo para pantallas grandes */
+  background: rgba(50, 0, 90, 0.95);
+  padding: 15px 30px; /* Ajustamos un poco el padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25); /* Una sombra más pronunciada para el efecto flotante */
+  border-radius: 50px; /* ¡Esquinas redondeadas para el efecto "isla"! */
+  transition: all 0.3s ease;
+}
+
+header h1 {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Estilo para los iconos dentro de los enlaces de navegación */
+nav a i {
+  margin-right: 8px; /* Espacio entre el icono y el texto */
+  width: 1.2em; /* Asegura que los iconos con distinto ancho ocupen lo mismo */
+  text-align: center;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #ffdd00;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* --- Hero Section --- */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  min-height: 100vh; /* Añade esto para darle altura a la sección */
+  position: relative; /* Necesario para la capa de superposición */
+  background-size: cover;
+  background-position: center;
+  /* Reemplaza la URL externa por una imagen local para mejor rendimiento y fiabilidad */
+  background-image: url('./imagenes/casa.webp'); /* ¡Asegúrate de que el nombre y la extensión sean correctos! */
+
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Un degradado sutil puede ser más atractivo que un color sólido */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+/* Estado inicial de los elementos animados dentro del hero */
+.hero-content > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.hero-content > h2 { transition-delay: 0.3s; }
+.hero-content > p { transition-delay: 0.5s; }
+.hero-content > .btn { transition-delay: 0.7s; }
+
+.hero h2 {
+  font-size: 3rem; /* Título más grande */
+  color: #fff;
+}
+
+/* Cuando la sección hero es visible, animamos su contenido */
+.hero.visible .hero-content > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Centramos el párrafo del hero */
+.hero p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Secciones --- */
+section {
+  min-height: 100vh;
+  padding: 120px 60px 60px;
+  /* Solución para el anclaje del scroll con header fijo */
+  scroll-margin-top: 80px; /* Ajusta este valor a la altura de tu header */
+}
+
+/* Aplicamos fondo a secciones pares, EXCEPTO al hero */
+section:not(.hero):nth-child(even) {
+  background: #fff;
+}
+
+/* Aplicamos fondo a secciones impares, EXCEPTO al hero */
+section:not(.hero):nth-child(odd) {
+  background: #f0f0f9;
+}
+
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #32005a;
+}
+
+section p {
+  max-width: 700px;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+/* Estilo para los títulos de las secciones con línea decorativa */
+#quienes h2, #que-hacemos h2 {
+  text-align: center; /* Centra el texto */
+  position: relative; /* Necesario para posicionar la línea */
+  padding-bottom: 15px; /* Espacio entre el texto y la línea */
+  margin-bottom: 40px; /* Aumenta el espacio con el contenido de abajo */
+}
+
+#quienes h2::after, #que-hacemos h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%); /* Centra la línea debajo del texto */
+  width: 100px; /* Ancho de la línea */
+  height: 4px; /* Grosor de la línea */
+  background-color: #32005a; /* Color de la línea (el morado principal) */
+  border-radius: 2px; /* Bordes redondeados para la línea */
+}
+
+
+/* --- Estilos para la sección Quiénes Somos, Misión y Contexto Histórico --- */
+.quienes-container {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* Espacio entre el texto y la imagen */
+  max-width: 1100px; /* Ancho máximo para el contenido */
+  margin: 0 auto; /* Centrar el contenedor */
+}
+
+/* Invierte el orden solo para la sección "¿Qué Hacemos?" */
+#que-hacemos .quienes-container {
+  flex-direction: row-reverse;
+}
+
+#mision .quienes-container,
+#contexto-historico .quienes-container,
+#quienes .quienes-container {
+  flex-direction: row;
+}
+
+.quienes-texto {
+  flex: 1; /* Ocupa el espacio disponible */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Espacio entre los bloques de texto */
+}
+
+.texto-bloque {
+  border-left: 4px solid #32005a; /* Línea azul a la izquierda */
+  padding-left: 20px; /* Espacio entre la línea y el texto */
+  /* La animación fade-in se hereda de .fade-in */
+}
+
+
+.quienes-texto h3 {
+  color: #32005a;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+
+.quienes-imagen {
+  flex: 1;
+  max-width: 580px;
+  min-width: 300px;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* --- Transiciones escalonadas para Quiénes Somos --- */
+.texto-bloque.visible:nth-child(1) {
+  transition-delay: 0.2s;
+}
+.texto-bloque.visible:nth-child(2) {
+  transition-delay: 0.4s;
+}
+.texto-bloque.visible:nth-child(3) {
+  transition-delay: 0.6s;
+}
+.quienes-imagen.visible {
+  transition-delay: 0.5s; /* La imagen aparece casi al mismo tiempo que el segundo párrafo */
+}
+
+/* --- Nuevo Pie de página Moderno --- */
+.site-footer {
+  background-color: #1a1a1a; /* Un negro no tan puro */
+  color: #fff;
+  padding: 60px 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap; /* Permite que las columnas se ajusten en pantallas pequeñas */
+}
+
+.footer-columna {
+  flex: 1;
+  min-width: 250px; /* Ancho mínimo para cada columna antes de que se apilen */
+}
+
+.footer-columna h3 {
+  color: #ffdd00; /* Color amarillo para los títulos */
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.footer-columna p {
+  color: #ccc; /* Un blanco más suave para el texto */
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.footer-columna ul {
+  list-style: none;
+}
+
+.footer-columna ul li a {
+  color: #ccc;
+  text-decoration: none;
+  display: inline-block;
+  padding: 5px 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-columna ul li a:hover {
+  color: #ffdd00;
+  transform: translateX(5px);
+}
+
+.social-icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: #333;
+  color: #ccc; /* Color gris claro inicial */
+  border-radius: 50%;
+  margin-right: 10px;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.social-icons a:hover {
+  background-color: #ffdd00; /* Fondo amarillo al pasar el cursor */
+  color: #1a1a1a; /* Icono negro para contraste */
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 20px 40px 0;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+
+/* --- Sección de Contenido --- */
+#contenido {
+  background: #fff;
+  padding: 100px 20px;
+}
+
+/* --- Sección Solicitar Espacio --- */
+.solicitar-espacio-section {
+  background: #4B006E;
+  padding: 90px 0 80px 0;
+  min-height: 60vh;
+}
+.solicitar-title {
+  text-align: center;
+  color: #7c2ae8;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  position: relative;
+}
+.solicitar-title-line {
+  width: 90px;
+  height: 5px;
+  background: #7c2ae8;
+  margin: 12px auto 0 auto;
+  border-radius: 2px;
+  display: block;
+}
+.solicitar-cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.solicitar-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(124,42,232,0.10);
+  padding: 38px 36px 30px 36px;
+  flex: 1 1 340px;
+  min-width: 300px;
+  max-width: 400px;
+  font-size: 1.13rem;
+  color: #4B006E;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  border-top: 4px solid #7c2ae8;
+  margin-bottom: 30px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.solicitar-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 32px rgba(124,42,232,0.18);
+}
+.solicitar-icon {
+  font-size: 2.5rem;
+  color: #7c2ae8;
+  margin-bottom: 18px;
+}
+.solicitar-card h3 {
+  color: #7c2ae8;
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.solicitar-card p {
+  color: #4B006E;
+  margin-bottom: 18px;
+}
+.solicitar-btn {
+  display: inline-block;
+  background: #7c2ae8;
+  color: #fff;
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1rem;
+  margin-top: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+.solicitar-btn:hover {
+  background: #fff;
+  color: #7c2ae8;
+  border: 2px solid #7c2ae8;
+}
+@media (max-width: 900px) {
+  .solicitar-cards-container {
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+}
+.boton-agresion {
+  background: #ffa600fa; /* Cambia este color */
+}
+
+.boton-agresion:hover {
+  background: #fff;
+  color: #ffa600fa;
+  border: 2px solid #ffa600fa;
+}
+/* --- Sección Memoria y Derechos Humanos --- */
+.memoria-derechos-section {
+  background: #4B006E;
+  border-radius: 0 0 24px 24px;
+  padding: 80px 30px 60px 30px;
+  margin-bottom: 40px;
+}
+.memoria-title {
+  text-align: center;
+  color: #7c2ae8;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  position: relative;
+}
+.memoria-title-line {
+  width: 90px;
+  height: 5px;
+  background: #ffd700;
+  margin: 12px 0 0 auto;
+  border-radius: 2px;
+}
+.memoria-reflexiones-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 1600px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.memoria-reflexion-card {
+  background: #f6f6f6;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+  padding: 38px 36px 30px 36px;
+  flex: 1 1 420px;
+  min-width: 320px;
+  max-width: 700px;
+  font-size: 1.18rem;
+  color: #222;
+  position: relative;
+    border-top: 4px solid #7c2ae8; /* Cambiar a morado */
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.memoria-reflexion-card em {
+  color: #222;
+  font-style: italic;
+}
+.memoria-reflexion-firma {
+  display: block;
+  text-align: right;
+  color: #ff8800;
+  font-size: 1.05rem;
+  margin-top: 18px;
+  font-style: italic;
+}
+@media (max-width: 900px) {
+  .memoria-reflexiones-container {
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+  .memoria-title {
+    text-align: center;
+    font-size: 2rem;
+  }
+}
+
+#contenido h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+#contenido .title-line {
+  width: 80px;
+  height: 4px;
+  background: #ffd700;
+    margin: 15px auto 0; /* Centrar la línea decorativa */
+}
+
+.videos-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.video-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.video-thumbnail {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* Ratio 16:9 */
+  background: #f0f0f0;
+  cursor: pointer;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.play-button i {
+  color: #32005a;
+  font-size: 24px;
+  margin-left: 4px; /* Ajuste para centrar visualmente el ícono de play */
+}
+
+.video-card:hover .play-button {
+  background: rgba(255, 255, 255, 1);
+}
+
+.video-info {
+  padding: 20px;
+}
+
+.video-info h3 {
+  color: #32005a;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.video-info p {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .videos-container {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  
+  .video-card {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+/* --- Sección de Objetivos --- */
+.objetivos-section {
+  position: relative;
+  background: url('imagenes/fondo-objetivos.webp') no-repeat center center;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px;
+}
+
+.objetivos-overlay {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  z-index: 1;
+}
+
+.objetivos-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8));
+}
+
+.objetivos-section h2 {
+  text-align: center;
+  color: white;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.title-line {
+  width: 80px;
+  height: 4px;
+  background: #ffd700;
+  margin: 15px auto 0;
+}
+
+.objetivos-container {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.objetivo-card {
+  flex: 1;
+  min-width: 300px;
+  max-width: 350px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.objetivo-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card-icon {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.card-icon i {
+  font-size: 2.5rem;
+  color: #0056ff;
+}
+
+.objetivo-card h3 {
+  color: #0056ff;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.objetivo-card p {
+  color: #444;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .objetivos-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .objetivo-card {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+
+/* --- Componentes (Botones, Formularios, etc.) --- */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #32005a;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #ffdd00;
+  color: #32005a;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+form {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 20px auto 0 auto;
+}
+
+form label {
+  font-weight: 500;
+  color: #333;
+}
+
+input, textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  transition: border 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #32005a;
+  outline: none;
+}
+
+.map-container {
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+iframe {
+  width: 100%;
+  height: 300px;
+  border: none;
+  display: block;
+}
+
+/* --- Animaciones --- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Navegación Responsiva (Móvil) --- */
+.nav-toggle {
+  display: none; /* Oculto por defecto */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+}
+
+.hamburger {
+  display: block;
+  position: relative;
+  width: 25px;
+  height: 3px;
+  background: white;
+  transition: all 0.3s ease-in-out;
+}
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 3px;
+  background: white;
+  transition: all 0.3s ease-in-out;
+}
+.hamburger::before { top: -8px; }
+.hamburger::after { top: 8px; }
+
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+  }
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Empieza oculto */
+    width: 60%;
+    height: 100vh;
+    background: rgba(50, 0, 90, 0.98);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.5s ease;
+  }
+  .nav.active {
+    right: 0; /* Se muestra */
+  }
+  .nav a {
+    margin: 20px 0;
+    font-size: 1.2rem;
+  }
+  .nav-toggle {
+    display: block; /* Visible en móvil */
+  }
+  section {
+    padding: 100px 20px 40px;
+  }
+  .quienes-container {
+    flex-direction: column; /* Apila el texto y la imagen en pantallas pequeñas */
+  }
+  .quienes-imagen {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* --- Sección de Noticias y Eventos --- */
+.noticias-section {
+  background: #ffffff;
+  padding: 90px 0 80px 0;
+  min-height: 60vh;
+}
+
+.noticias-title {
+  text-align: center;
+  color: hsl(278, 85%, 31%);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.noticias-title-line {
+  width: 90px;
+  height: 5px;
+  background: #7c2ae8;
+  margin: 12px auto 0 auto;
+  border-radius: 2px;
+  display: block;
+}
+
+.noticias-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.noticia-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(124,42,232,0.10);
+  overflow: hidden;
+  flex: 1 1 350px;
+  min-width: 300px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-top: 4px solid #7c2ae8;
+  margin-bottom: 30px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.noticia-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(124,42,232,0.18);
+}
+
+.noticia-imagen {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+
+
+.noticia-card:hover .noticia-imagen img {
+  transform: scale(1.1);
+}
+
+.noticia-contenido {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.noticia-contenido h3 {
+  color: #4B006E;
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.noticia-fecha {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.noticia-contenido p {
+  color: #333;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.noticia-btn {
+  display: inline-block;
+  background: #7c2ae8;
+  color: #fff;
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1rem;
+  align-self: flex-start;
+  transition: background 0.2s, color 0.2s;
+}
+
+.noticia-btn:hover {
+  background: #fff;
+  color: #7c2ae8;
+  border: 2px solid #7c2ae8;
+}
+
+@media (max-width: 900px) {
+  .noticias-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .noticia-card {
+    width: 100%;
+    max-width: 500px;
+  }
+}
+
+/* --- Sección de Galería --- */
+#galeria {
+  background: #fff;
+}
+
+#galeria h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.subtitulo-galeria {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 50px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.galeria-item {
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  overflow: hidden; /* Oculta el exceso de la imagen al hacer zoom */
+  cursor: pointer;
+  height: 280px; /* ¡Clave! Altura fija para todos los contenedores */
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recorta y centra la imagen para que llene el espacio sin deformarse */
+  transition: transform 0.4s ease;
+}
+
+.galeria-item:hover img {
+  transform: scale(1.1); /* Efecto de aumento al pasar el mouse */
+}
+
+/* --- Lightbox --- */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 2001;
+  transition: color 0.3s;
+}
+
+.lightbox-close:hover {
+  color: #ffdd00;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 15px;
+  z-index: 2001;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.lightbox-nav:hover {
+  color: #ffdd00;
+  transform: translateY(-50%) scale(1.2);
+}
+
+.lightbox-prev {
+  left: 20px;
+}
+
+.lightbox-next {
+  right: 20px;
+}
+
+@media (max-width: 768px) {
+  .lightbox-nav {
+    font-size: 1.5rem;
+    padding: 10px;
+  }
+
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+
+  .lightbox-close {
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+  }
+}
+/* --- Estilos de la Mascota Virtual --- */
+#mascota-virtual-container {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  z-index: 1002;
+  transition: transform 1s ease-in-out;
+  display: flex;
+  flex-direction: row; /* Changed */
+  align-items: center;
+  pointer-events: none;
+  transform: translate(150%, -50%); /* Start off-screen and vertically centered */
+}
+
+#mascota-virtual-container.visible {
+  transform: translate(9%, -50%); /* Slide in completely and stay vertically centered */
+}
+
+#mascota-imagen-container {
+  pointer-events: all; /* Habilita clics en la imagen */
+  cursor: pointer;
+  position: relative;
+}
+
+#mascota-imagen {
+  width: 120px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+  animation: mascota-flotar 4s ease-in-out infinite;
+}
+
+@keyframes mascota-flotar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.mascota-burbuja {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 15px;
+  border-radius: 15px;
+  margin-right: 15px; /* Changed */
+  max-width: 250px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: all; /* Habilita clics en la burbuja */
+  text-align: center; /* Centra el texto dentro de la burbuja */
+}
+
+#mascota-virtual-container.burbuja-visible .mascota-burbuja {
+  opacity: 1;
+}
+
+/* Triángulo de la burbuja de diálogo */
+.mascota-burbuja::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -10px; /* Changed */
+  transform: translateY(-50%); /* Changed */
+  border-width: 10px 0 10px 10px; /* Changed */
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(255, 255, 255, 0.95); /* Changed */
+}
+
+/* --- Estilos para el Formulario de Registro --- */
+#formulario-agresion form section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Espacio entre la etiqueta y el campo */
+  margin-bottom: 0px; /* Espacio entre cada grupo de campos */
+  padding-left: 15px;
+}
+
+#formulario-agresion form h2 {
+  border: none;
+  padding-left: 0;
+  margin-bottom: 10px;
+}
+
+#formulario-agresion form label {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+#formulario-agresion form input,
+#formulario-agresion form select,
+#formulario-agresion form textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* --- Estilos para la sección Actor Agresor --- */
+#formulario-agresion .opciones-agresor {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#formulario-agresion .opciones-agresor label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  background-color: #f7f7f7;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+#formulario-agresion .opciones-agresor label:hover {
+  background-color: #f0f0f9;
+}
+
+#formulario-agresion .opciones-agresor input[type="radio"] {
+  width: auto; /* Override the 100% width */
+  accent-color: #32005a;
+}
+
+#formulario-agresion .archivos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 15px;
+}
+
+#formulario-agresion .archivos div {
+  background-color: #f7f7f7;
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+
+#formulario-agresion .archivos input[type="file"] {
+  border: 1px dashed #32005a;
+  padding: 20px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+#formulario-agresion .archivos small {
+  display: block;
+  margin-top: 5px;
+  color: #666;
+}
+
+/* --- Estilos para la Galería de Selección de Actor --- */
+
+#formulario-agresion .actor-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#formulario-agresion .hidden-radio {
+  display: none; /* Ocultamos el botón de radio real */
+}
+
+#formulario-agresion .actor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+  background-color: #fff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  height: 100%;
+}
+
+#formulario-agresion .actor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  border-color: #a98de0;
+}
+
+#formulario-agresion .actor-card i {
+  font-size: 2.5rem;
+  color: #32005a;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+#formulario-agresion .actor-card span {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+/* Estilo para la tarjeta cuando el radio button está seleccionado */
+#formulario-agresion .hidden-radio:checked + .actor-card {
+  background-color: #f0e9ff;
+  border-color: #32005a;
+  box-shadow: 0 8px 20px rgba(50, 0, 90, 0.2);
+}
+
+#formulario-agresion .hidden-radio:checked + .actor-card i {
+  color: #7c2ae8;
+}
+
+/* --- Estilos Mejorados para Formulario --- */
+
+#formulario-agresion {
+    max-width: 800px;
+    margin: 120px auto 60px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    min-height: auto;
+}
+
+#formulario-agresion h2 {
+    color: #32005a;
+    text-align: left;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: none;
+    font-size: 1.5rem;
+}
+
+#formulario-agresion h2:first-of-type {
+    margin-top: 0;
+}
+
+#formulario-agresion form {
+    max-width: 100%;
+    gap: 0; /* Eliminamos el gap para control manual */
+}
+
+#formulario-agresion form section {
+    padding: 0;
+    margin-bottom: 0; /* Espacio después de la línea separadora */
+    border-bottom: 1px solid #ccc; /* Línea separadora más visible */
+    padding-bottom: 0; /* Espacio antes de la línea separadora */
+}
+
+#formulario-agresion form section:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+#formulario-agresion label {
+    font-weight: 600;
+    color: #4a4a4a;
+    font-size: 0.95rem;
+    margin-top: 0;
+}
+
+#formulario-agresion input[type="text"],
+#formulario-agresion input[type="number"],
+#formulario-agresion input[type="email"],
+#formulario-agresion input[type="tel"],
+#formulario-agresion input[type="date"],
+#formulario-agresion input[list="localidades"],
+#formulario-agresion select,
+#formulario-agresion textarea {
+    background: #f7f7f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+#formulario-agresion input:focus,
+#formulario-agresion select:focus,
+#formulario-agresion textarea:focus {
+    border-color: #7c2ae8;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(124, 42, 232, 0.15);
+    outline: none;
+}
+
+#formulario-agresion .btn,
+#formulario-agresion .cloudinary-button {
+    background: #32005a;
+    color: #fff;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#formulario-agresion .btn:hover,
+#formulario-agresion .cloudinary-button:hover {
+    background: #4a0e88;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(50, 0, 90, 0.2);
+}
+
+#formulario-agresion .cloudinary-button {
+    background: #5a2d91; /* Un tono ligeramente más claro para botones secundarios */
+}
+#formulario-agresion .cloudinary-button:hover {
+    background: #7c2ae8;
+}
+
+#formulario-agresion .archivos {
+    grid-template-columns: 1fr; /* Apilar los botones de subida */
+}
+
+#formulario-agresion .archivos div {
+    background: none;
+    padding: 0;
+    border: none;
+}
+
+#formulario-agresion .archivos label {
+    margin-bottom: 10px;
+    display: block;
+}
+
+#image_status, #video_status {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #32005a;
+    font-weight: 500;
+}
+
+/* --- Media Queries para Responsividad --- */
+
+/* --- Pantallas Medianas (Tablets) --- */
+@media (max-width: 992px) {
+  header {
+    width: 98%;
+    padding: 15px 20px;
+  }
+
+  section {
+    padding: 100px 40px 40px;
+  }
+
+  .quienes-container {
+    gap: 30px;
+  }
+
+  .quienes-imagen {
+    max-width: 320px;
+  }
+
+  .videos-container {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+  }
+
+  .objetivos-container,
+  .noticias-container {
+    gap: 25px;
+  }
+
+  .footer-container {
+    padding: 0 30px;
+  }
+}
+
+/* --- Pantallas Pequeñas (Móviles) --- */
+@media (max-width: 768px) {
+  header {
+    top: 10px;
+    width: 95%;
+    border-radius: 30px;
+    padding: 10px 15px;
+  }
+
+  header h1 {
+    font-size: 1.2rem;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(50, 0, 90, 0.98);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.5s ease;
+    backdrop-filter: blur(5px);
+  }
+
+  .nav.active {
+    right: 0;
+  }
+
+  .nav a {
+    margin: 25px 0;
+    font-size: 1.3rem;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  /* Animación del botón de hamburguesa */
+  .nav-toggle.active .hamburger {
+    background: transparent;
+  }
+  .nav-toggle.active .hamburger::before {
+    transform: rotate(45deg);
+    top: 0;
+  }
+  .nav-toggle.active .hamburger::after {
+    transform: rotate(-45deg);
+    top: 0;
+  }
+
+  section {
+    padding: 90px 20px 30px;
+    min-height: auto; /* Quitamos la altura mínima en móviles */
+  }
+
+  .hero {
+    min-height: 80vh;
+  }
+
+  .hero h2 {
+    font-size: 2.2rem;
+  }
+
+  section h2 {
+    font-size: 1.8rem;
+  }
+
+  .quienes-container,
+  #que-hacemos .quienes-container,
+  #mision .quienes-container,
+  #contexto-historico .quienes-container {
+    flex-direction: column;
+  }
+
+  .quienes-imagen,
+  .mision-img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+
+  #marco-normativo .quienes-container {
+    flex-direction: column-reverse;
+  }
+
+  #marco-normativo .quienes-imagen {
+    margin-left: 0;
+    margin-bottom: 30px;
+    height: 300px;
+  }
+
+  .videos-container,
+  .objetivos-container,
+  .noticias-container,
+  .solicitar-cards-container,
+  .memoria-reflexiones-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .objetivo-card,
+  .noticia-card,
+  .solicitar-card,
+  .memoria-reflexion-card {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .footer-columna {
+    min-width: 100%;
+  }
+
+  #mascota-virtual-container {
+    right: 10px;
+    transform: translate(120%, -50%);
+  }
+
+  #mascota-virtual-container.visible {
+    transform: translate(0, -50%);
+  }
+
+  #mascota-imagen {
+    width: 90px;
+  }
+
+  .mascota-burbuja {
+    max-width: 200px;
+    padding: 12px;
+  }
+
+  #formulario-agresion {
+    margin: 90px auto 40px auto;
+    padding: 20px;
+  }
+}
+
+
+.formulario-body {
+  background-image: url('imagenes/piso.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* --- Estilos para el Modal de Política de Datos --- */
+.modal {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  z-index: 1001;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+  padding-top: 60px;
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 30px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 700px;
+  border-radius: 10px;
+  position: relative;
+  animation: slide-down 0.5s ease-out;
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-button {
+  color: #aaa;
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.modal h2 {
+  color: #32005a;
+  margin-bottom: 20px;
+}
+
+.modal p, .modal ul {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.modal ul {
+  padding-left: 20px;
+}
+
+/* Estilo para la imagen del actor en el formulario */
+.form-actor-imagen {
+  object-fit: contain; /* Muestra la imagen completa */
+  aspect-ratio: unset;  /* Remueve el aspect ratio forzado */
+  max-height: 300px;    /* Limita la altura máxima */
+  width: 100%;          /* Ocupa el ancho disponible */
+  max-width: 100%;      /* No excede el contenedor */
+  margin-bottom: 20px;  /* Espacio debajo */
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  width: 100%;   
+}
+
+.hero-buttons a {
+  display: inline-block;
+  width: fit-content;
+}
