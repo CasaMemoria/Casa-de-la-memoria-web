@@ -21,14 +21,6 @@
   box-shadow: 0 8px 25px rgba(0,0,0,0.15);
 }
 
-@media (max-width: 900px) {
-  .mision-img {
-    width: 100%;
-    height: 400px;
-    margin-right: 0;
-    margin-bottom: 30px;
-  }
-}
 /* --- Importación de Fuentes y Reseteo Básico --- */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
 
@@ -221,10 +213,11 @@ section p {
 /* --- Estilos para la sección Quiénes Somos, Misión y Contexto Histórico --- */
 .quienes-container {
   display: flex;
-  align-items: center;
-  gap: 40px; /* Espacio entre el texto y la imagen */
-  max-width: 1100px; /* Ancho máximo para el contenido */
-  margin: 0 auto; /* Centrar el contenedor */
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
 }
 
 /* Invierte el orden solo para la sección "¿Qué Hacemos?" */
@@ -239,10 +232,11 @@ section p {
 }
 
 .quienes-texto {
-  flex: 1; /* Ocupa el espacio disponible */
+  flex: 1.5;
+  min-width: 280px;
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Espacio entre los bloques de texto */
+  gap: 20px;
 }
 
 .texto-bloque {
@@ -318,9 +312,25 @@ section p {
 }
 
 .footer-columna p {
-  color: #ccc; /* Un blanco más suave para el texto */
+  color: #ccc;
   line-height: 1.7;
   margin-bottom: 20px;
+}
+
+.footer-qr {
+  text-align: center;
+}
+
+.qr-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qr-img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(255, 221, 0, 0.3);
 }
 
 .footer-columna ul {
@@ -461,13 +471,6 @@ section p {
   color: #7c2ae8;
   border: 2px solid #7c2ae8;
 }
-@media (max-width: 900px) {
-  .solicitar-cards-container {
-    flex-direction: column;
-    gap: 24px;
-    align-items: center;
-  }
-}
 .boton-agresion {
   background: #ffa600fa; /* Cambia este color */
 }
@@ -537,18 +540,6 @@ section p {
   margin-top: 18px;
   font-style: italic;
 }
-@media (max-width: 900px) {
-  .memoria-reflexiones-container {
-    flex-direction: column;
-    gap: 24px;
-    align-items: center;
-  }
-  .memoria-title {
-    text-align: center;
-    font-size: 2rem;
-  }
-}
-
 #contenido h2 {
   text-align: center;
   color: #333;
@@ -632,18 +623,6 @@ section p {
   color: #666;
   font-size: 0.9rem;
   margin: 0;
-}
-
-@media (max-width: 768px) {
-  .videos-container {
-    grid-template-columns: 1fr;
-    padding: 10px;
-  }
-  
-  .video-card {
-    max-width: 500px;
-    margin: 0 auto;
-  }
 }
 
 /* --- Sección de Objetivos --- */
@@ -734,18 +713,6 @@ section p {
   color: #444;
   line-height: 1.6;
   margin: 0;
-}
-
-@media (max-width: 768px) {
-  .objetivos-container {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .objetivo-card {
-    width: 100%;
-    margin-bottom: 20px;
-  }
 }
 
 /* --- Componentes (Botones, Formularios, etc.) --- */
@@ -853,49 +820,6 @@ iframe {
 }
 .hamburger::before { top: -8px; }
 .hamburger::after { top: 8px; }
-
-@media (max-width: 768px) {
-  header {
-    padding: 15px 20px;
-  }
-  .nav {
-    position: fixed;
-    top: 0;
-    right: -100%; /* Empieza oculto */
-    width: 60%;
-    height: 100vh;
-    background: rgba(50, 0, 90, 0.98);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    transition: right 0.5s ease;
-  }
-  .nav.active {
-    right: 0; /* Se muestra */
-  }
-  .nav a {
-    margin: 20px 0;
-    font-size: 1.2rem;
-  }
-  .nav-toggle {
-    display: block; /* Visible en móvil */
-  }
-  section {
-    padding: 100px 20px 40px;
-  }
-  .quienes-container {
-    flex-direction: column; /* Apila el texto y la imagen en pantallas pequeñas */
-  }
-  .quienes-imagen {
-    max-width: 100%;
-    margin-top: 20px;
-  }
-  .footer-container {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-}
 
 /* --- Sección de Noticias y Eventos --- */
 .noticias-section {
@@ -1008,18 +932,6 @@ iframe {
   background: #fff;
   color: #7c2ae8;
   border: 2px solid #7c2ae8;
-}
-
-@media (max-width: 900px) {
-  .noticias-container {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .noticia-card {
-    width: 100%;
-    max-width: 500px;
-  }
 }
 
 /* --- Sección de Galería --- */
@@ -1137,21 +1049,6 @@ iframe {
   right: 20px;
 }
 
-@media (max-width: 768px) {
-  .lightbox-nav {
-    font-size: 1.5rem;
-    padding: 10px;
-  }
-
-  .lightbox-prev { left: 10px; }
-  .lightbox-next { right: 10px; }
-
-  .lightbox-close {
-    top: 10px;
-    right: 20px;
-    font-size: 30px;
-  }
-}
 /* --- Estilos de la Mascota Virtual --- */
 #mascota-virtual-container {
   position: fixed;
@@ -1496,9 +1393,11 @@ iframe {
     font-weight: 500;
 }
 
-/* --- Media Queries para Responsividad --- */
+/* =============================================
+   MEDIA QUERIES CONSOLIDADAS
+   ============================================= */
 
-/* --- Pantallas Medianas (Tablets) --- */
+/* --- Tablets (≤992px) --- */
 @media (max-width: 992px) {
   header {
     width: 98%;
@@ -1514,7 +1413,7 @@ iframe {
   }
 
   .quienes-imagen {
-    max-width: 320px;
+    max-width: 380px;
   }
 
   .videos-container {
@@ -1532,7 +1431,7 @@ iframe {
   }
 }
 
-/* --- Pantallas Pequeñas (Móviles) --- */
+/* --- Móviles (≤768px) --- */
 @media (max-width: 768px) {
   header {
     top: 10px;
@@ -1546,6 +1445,7 @@ iframe {
   }
 
   .nav {
+    display: flex;
     position: fixed;
     top: 0;
     right: -100%;
@@ -1572,7 +1472,6 @@ iframe {
     display: block;
   }
 
-  /* Animación del botón de hamburguesa */
   .nav-toggle.active .hamburger {
     background: transparent;
   }
@@ -1587,15 +1486,23 @@ iframe {
 
   section {
     padding: 90px 20px 30px;
-    min-height: auto; /* Quitamos la altura mínima en móviles */
+    min-height: auto;
   }
 
   .hero {
-    min-height: 80vh;
+    min-height: 70vh;
+  }
+
+  .hero-content {
+    padding: 20px;
   }
 
   .hero h2 {
-    font-size: 2.2rem;
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
   }
 
   section h2 {
@@ -1612,6 +1519,7 @@ iframe {
   .quienes-imagen,
   .mision-img {
     max-width: 100%;
+    min-width: unset;
     width: 100%;
     height: auto;
     margin-top: 20px;
@@ -1626,10 +1534,20 @@ iframe {
   #marco-normativo .quienes-imagen {
     margin-left: 0;
     margin-bottom: 30px;
-    height: 300px;
+    height: auto;
+    max-height: 300px;
   }
 
-  .videos-container,
+  .videos-container {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .video-card {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
   .objetivos-container,
   .noticias-container,
   .solicitar-cards-container,
@@ -1647,9 +1565,40 @@ iframe {
     max-width: 400px;
   }
 
+  .objetivos-section {
+    padding: 80px 20px;
+    min-height: auto;
+  }
+
+  .memoria-title {
+    font-size: 2rem;
+  }
+
   .galeria-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .galeria-item {
+    height: 220px;
+  }
+
+  #galeria {
+    padding: 90px 20px 30px;
+  }
+
+  .lightbox-nav {
+    font-size: 1.5rem;
+    padding: 10px;
+  }
+
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+
+  .lightbox-close {
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
   }
 
   .footer-container {
@@ -1664,26 +1613,57 @@ iframe {
   }
 
   #mascota-virtual-container {
-    right: 10px;
-    transform: translate(120%, -50%);
-  }
-
-  #mascota-virtual-container.visible {
-    transform: translate(0, -50%);
-  }
-
-  #mascota-imagen {
-    width: 90px;
-  }
-
-  .mascota-burbuja {
-    max-width: 200px;
-    padding: 12px;
+    display: none;
   }
 
   #formulario-agresion {
     margin: 90px auto 40px auto;
     padding: 20px;
+  }
+
+  #formulario-agresion h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- Móviles pequeños (≤480px) --- */
+@media (max-width: 480px) {
+  header {
+    padding: 8px 12px;
+    border-radius: 25px;
+  }
+
+  header h1 {
+    font-size: 1rem;
+  }
+
+  .nav {
+    width: 85%;
+  }
+
+  .hero h2 {
+    font-size: 1.6rem;
+  }
+
+  section h2 {
+    font-size: 1.5rem;
+  }
+
+  .quienes-imagen,
+  .mision-img {
+    min-width: unset;
+  }
+
+  .objetivo-card {
+    padding: 20px;
+  }
+
+  .noticia-card {
+    max-width: 100%;
+  }
+
+  .galeria-item {
+    height: 180px;
   }
 }
 
